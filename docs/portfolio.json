@@ -3,7 +3,7 @@
   "slug": "al-rawi",
   "title": {
     "en": "Al-Rawi",
-    "ar": "Al-Rawi"
+    "ar": "الراوي"
   },
   "summary": {
     "en": "A bilingual, notification-first private Inbox for user-selected Android app notifications, local pictures, links and notes, with secondary RSS/Atom reading.",
@@ -24,6 +24,10 @@
     "IndexedDB"
   ],
   "features": [
+    {
+      "en": "Web Inbox PWA entry, addressable Saved and Reading views, and bilingual Help and Privacy pages.",
+      "ar": "نسخة الويب المثبتة بتفتح الوارد، مع روابط للمحفوظات والقراءة وصفحتين للمساعدة والخصوصية بالعربية والإنجليزية."
+    },
     {
       "en": "Inbox-first home and Saved filter with captured notification images and Android-only explicit permission",
       "ar": "الوارد كواجهة رئيسية ومحفوظات كفلتر، مع صور الإشعارات وإذن أندرويد الصريح"

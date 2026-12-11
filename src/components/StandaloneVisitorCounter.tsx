@@ -1,11 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLanguage } from '@/components/language-provider';
 
 const API_URL = 'https://dev2stage.vercel.app/api/visitors';
 
 export default function StandaloneVisitorCounter() {
   const [count, setCount] = useState<number | null>(null);
+  const { language } = useLanguage();
+  const label = language === "ar" ? "زوّار الراوي" : "Al-Rawi readers";
+  const formattedCount = count === null ? "—" : new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en").format(count);
   useEffect(() => {
     let active = true;
     const idKey = 'standalone_visitor_id_v1';
@@ -30,10 +34,10 @@ export default function StandaloneVisitorCounter() {
   }, []);
   return (
     <div className="mx-auto flex w-full max-w-5xl justify-center border-t border-white/10 bg-slate-950 px-4 py-3 text-xs text-slate-300">
-      <span className="inline-flex items-center gap-2 whitespace-nowrap" title={`Al-Rawi readers: ${count ?? '…'}`}>
+      <span className="inline-flex items-center gap-2 whitespace-nowrap" title={`${label}: ${formattedCount}`}>
         <svg className="h-3.5 w-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>
-        <span className="font-semibold uppercase tracking-[0.14em]">Al-Rawi readers</span>
-        <span className="font-mono font-bold tabular-nums" aria-live="polite">{count ?? '—'}</span>
+        <span className="font-semibold uppercase tracking-[0.14em]">{label}</span>
+        <span className="font-mono font-bold tabular-nums" aria-live="polite">{formattedCount}</span>
       </span>
     </div>
   );

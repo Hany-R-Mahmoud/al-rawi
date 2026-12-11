@@ -63,6 +63,9 @@ The Android test APK can retain notifications from owner-chosen apps after they 
 
 ## Privacy and freshness
 
+The website has bilingual [Help](https://al-rawi-rss.vercel.app/help) and [Privacy](https://al-rawi-rss.vercel.app/privacy) pages. The web reader supports direct links to its [Saved](https://al-rawi-rss.vercel.app/reader#saved) and [Reading](https://al-rawi-rss.vercel.app/reader#reading) views. The PWA launches into the Web Inbox, not the native Android notification listener. There is no public APK download on the site.
+
+
 - Feed subscriptions are persisted in `localStorage` under the app’s reader key.
 - Article lists and extracted article content are memory-only; the Content Hub inbox's read/saved states persist in local IndexedDB.
 - Refreshing a feed replaces that feed’s current in-memory articles.

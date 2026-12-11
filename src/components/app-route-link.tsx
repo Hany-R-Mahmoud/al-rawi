@@ -7,11 +7,11 @@ import type { ComponentProps } from "react";
  * Full document navigation to an explicit exported HTML asset avoids that
  * SPA fallback; regular web builds retain Next.js client navigation.
  */
-type AppPage = "home" | "reader";
+type AppPage = "home" | "reader" | "help" | "privacy";
 
 export function appRouteHref(page: AppPage, nativeExport: boolean): string {
-  if (nativeExport) return page === "reader" ? "/reader/index.html" : "/landing/index.html";
-  return page === "reader" ? "/reader" : "/";
+  if (nativeExport) return `/${page === "home" ? "landing" : page}/index.html`;
+  return page === "home" ? "/" : `/${page}`;
 }
 
 type AppRouteLinkProps = Omit<ComponentProps<"a">, "href"> & { page: AppPage };

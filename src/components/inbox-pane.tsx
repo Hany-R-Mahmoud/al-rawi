@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Archive, Bell, Bookmark, Check, ExternalLink, Eye, EyeOff, Inbox, Mail, Plus, Plug2, RefreshCw, Rss, Search, Share2, Trash2, Tv } from "lucide-react";
+import { useNative } from "@/hooks/use-native";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +45,7 @@ function manualItem(content: string, title: string): InboxItem {
 
 export function InboxPane({ view, onViewChange, onManageSources }: { view: InboxView; onViewChange: (view: InboxView) => void; onManageSources: () => void }) {
   const { t, language } = useLanguage();
+  const native = useNative();
   const [search, setSearch] = useState("");
   const [debounced, setDebounced] = useState("");
   const [page, setPage] = useState(1);
@@ -179,7 +181,7 @@ export function InboxPane({ view, onViewChange, onManageSources }: { view: Inbox
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:flex-wrap sm:gap-2 sm:pt-1">
             <Button variant="default" size="sm" className="min-h-11 w-11 gap-2 px-0 text-xs sm:w-auto sm:px-3" onClick={() => setAddOpen(true)} aria-label={t("hubAdd")}><Plus className="h-4 w-4" /><span className="hidden sm:inline">{t("hubAdd")}</span></Button>
-            <Button variant="outline" size="sm" className="min-h-11 w-11 gap-2 px-0 text-xs sm:w-auto sm:px-3" onClick={onManageSources} aria-label={language === "ar" ? "تطبيقات الالتقاط" : "Captured apps"}><Plug2 className="h-4 w-4" /><span className="hidden sm:inline">{language === "ar" ? "تطبيقات الالتقاط" : "Captured apps"}</span></Button>
+            <Button variant="outline" size="sm" className="min-h-11 w-11 gap-2 px-0 text-xs sm:w-auto sm:px-3" onClick={onManageSources} aria-label={native ? (language === "ar" ? "تطبيقات الالتقاط" : "Captured apps") : t("sourcesTitle")}><Plug2 className="h-4 w-4" /><span className="hidden sm:inline">{native ? (language === "ar" ? "تطبيقات الالتقاط" : "Captured apps") : t("sourcesTitle")}</span></Button>
             <Button variant="ghost" size="sm" className="h-11 w-11 p-0" onClick={refresh} aria-label={t("sourcesRefresh")}><RefreshCw className="h-4 w-4" /></Button>
           </div>
         </div>
@@ -213,7 +215,7 @@ export function InboxPane({ view, onViewChange, onManageSources }: { view: Inbox
           {!loading && !items.length && <section className="mx-auto flex max-w-sm flex-col items-center gap-4 px-4 py-16 text-center">
             <Inbox className="h-10 w-10 text-accent2" strokeWidth={1.2} aria-hidden />
             <h2 className={"text-2xl text-ink " + (language === "ar" ? "font-arabic" : "font-serif")}>{view === "saved" ? t("inboxSaved") : t("inboxEmpty")}</h2>
-            <p className="text-sm leading-7 text-ink-subtle">{search.trim() ? (language === "ar" ? "مفيش نتائج للكلام ده. جرّب بحث تاني." : "No matching results. Try another search.") : view === "saved" ? (language === "ar" ? "لما تحفظ إشعار أو رابط هتلاقيه هنا." : "Saved notifications and links will appear here.") : view === "done" ? (language === "ar" ? "لسه مفيش عناصر خلصت منها." : "Nothing completed yet.") : view === "archived" ? (language === "ar" ? "الأرشيف فاضي لحد دلوقتي." : "Your archive is empty.") : view === "unread" ? (language === "ar" ? "قرأت كل العناصر الموجودة." : "You are all caught up.") : view === "read" ? (language === "ar" ? "مفيش عناصر مقروءة." : "No read items yet.") : t("hubEmptyHelp")}</p>
+            <p className="text-sm leading-7 text-ink-subtle">{search.trim() ? (language === "ar" ? "مفيش نتائج للكلام ده. جرّب بحث تاني." : "No matching results. Try another search.") : view === "saved" ? (language === "ar" ? "لما تحفظ إشعار أو رابط هتلاقيه هنا." : "Saved notifications and links will appear here.") : view === "done" ? (language === "ar" ? "لسه مفيش عناصر خلصت منها." : "Nothing completed yet.") : view === "archived" ? (language === "ar" ? "الأرشيف فاضي لحد دلوقتي." : "Your archive is empty.") : view === "unread" ? (language === "ar" ? "قرأت كل العناصر الموجودة." : "You are all caught up.") : view === "read" ? (language === "ar" ? "مفيش عناصر مقروءة." : "No read items yet.") : native ? t("hubEmptyHelp") : (language === "ar" ? "ضيف رابط أو ملاحظة، أو تابع خلاصة RSS. التقاط الإشعارات متاح في تطبيق أندرويد بس." : "Add a link or note, or follow an RSS feed. Notification capture is only available in the native Android app.")}</p>
             {view === "all" && !search.trim() && <Button variant="default" onClick={onManageSources}>{t("uiManageSources")}</Button>}
           </section>}
           {groups.map(([date, cards]) => <section key={date} className="mb-8" aria-label={date}>
