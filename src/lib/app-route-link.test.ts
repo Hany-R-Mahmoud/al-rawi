@@ -12,3 +12,10 @@ test("web navigation still uses Next.js routes", () => {
   assert.equal(appRouteHref("reader", false), "/reader");
   assert.equal(appRouteHref("home", false), "/");
 });
+
+test("help and privacy paths resolve on web and in the static Android bundle", () => {
+  assert.equal(appRouteHref("help", false), "/help");
+  assert.equal(appRouteHref("privacy", false), "/privacy");
+  assert.equal(appRouteHref("help", true), "/help/index.html");
+  assert.equal(appRouteHref("privacy", true), "/privacy/index.html");
+});

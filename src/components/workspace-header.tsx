@@ -3,6 +3,7 @@
 import { AppRouteLink } from "@/components/app-route-link";
 import { ArrowUpRight, Bell, BookOpenText, Bookmark, Inbox, Settings2, type LucideIcon } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { useNative } from "@/hooks/use-native";
 import { useLanguage } from "@/components/language-provider";
 
 type Destination = "inbox" | "saved" | "reading";
@@ -17,6 +18,7 @@ type Props = {
 
 export function WorkspaceHeader({ active, onInbox, onSaved, onReading, onSources, onSettings }: Props) {
   const { t, language } = useLanguage();
+  const native = useNative();
   const tabs: Array<{ id: Destination; label: string; icon: LucideIcon; onClick: () => void }> = [
     { id: "inbox", label: t("inbox"), icon: Inbox, onClick: onInbox },
     { id: "saved", label: t("inboxSaved"), icon: Bookmark, onClick: onSaved },
@@ -39,7 +41,7 @@ export function WorkspaceHeader({ active, onInbox, onSaved, onReading, onSources
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <button type="button" onClick={onSources} className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-xs font-medium text-ink-subtle hover:bg-muted focus-visible:outline-2 focus-visible:outline-accent2">
-          <Bell className="h-4 w-4 text-accent2" aria-hidden />{language === "ar" ? "تطبيقات الالتقاط" : "Captured apps"}
+          <Bell className="h-4 w-4 text-accent2" aria-hidden />{native ? (language === "ar" ? "تطبيقات الالتقاط" : "Captured apps") : t("sourcesTitle")}
         </button>
         <button type="button" onClick={onSettings} aria-label={t("settings")} className="flex h-11 w-11 items-center justify-center rounded-md text-ink-subtle hover:bg-muted focus-visible:outline-2 focus-visible:outline-accent2">
           <Settings2 className="h-5 w-5" aria-hidden />

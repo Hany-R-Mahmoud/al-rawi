@@ -9,6 +9,7 @@ import { AppToaster } from "@/components/app-toaster";
 import { PwaInstallHelpDialog } from "@/components/pwa-install-help-dialog";
 import { PwaInstallPrompt } from "@/components/pwa-install-prompt";
 import { PwaProvider } from "@/components/pwa-provider";
+import { siteUrl } from "@/lib/public-site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,50 +35,13 @@ const naskh = Noto_Naskh_Arabic({
   weight: ["400", "700"],
 });
 
-const configuredSiteUrl =
-  process.env.SITE_URL ??
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
-  process.env.VERCEL_URL ??
-  "https://al-rawi-rss.vercel.app";
 const debugUiOverlays = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_ENABLE_UI_DEBUG === "1";
 
-const metadataBase = new URL(
-  configuredSiteUrl.startsWith("http") ? configuredSiteUrl : `https://${configuredSiteUrl}`,
-);
-
-const socialImage = {
-  url: "/social-card.png",
-  type: "image/png",
-  width: 1200,
-  height: 630,
-  alt: "Al-Rawi — a private Inbox for your notifications",
-};
-
 export const metadata: Metadata = {
-  metadataBase,
+  metadataBase: siteUrl,
   title: "Al-Rawi",
-  description:
-    "Al-Rawi saves eligible notifications from Android apps you choose in a private local Inbox. Save links and notes, organize what matters, and follow RSS feeds in Reading.",
-  alternates: { canonical: "/" },
   applicationName: "Al-Rawi",
   manifest: "/manifest.json",
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Al-Rawi",
-    description:
-      "Al-Rawi saves eligible notifications from Android apps you choose in a private local Inbox. Save links and notes, organize what matters, and follow RSS feeds in Reading.",
-    siteName: "Al-Rawi",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Al-Rawi",
-    description:
-      "Al-Rawi saves eligible notifications from Android apps you choose in a private local Inbox. Save links and notes, organize what matters, and follow RSS feeds in Reading.",
-    images: [socialImage],
-  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

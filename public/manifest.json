@@ -1,9 +1,9 @@
 {
   "name": "Al-Rawi",
   "short_name": "Al-Rawi",
-  "description": "Al-Rawi keeps eligible notifications from your selected Android apps in a private on-device Inbox. The web supports notes, links and RSS reading.",
+  "description": "Save links and notes on this device and read public RSS feeds. Android notification capture requires the separate native app.",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/reader",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f7f4ed",
@@ -22,5 +22,7 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "lang": "en",
+  "dir": "ltr"
 }

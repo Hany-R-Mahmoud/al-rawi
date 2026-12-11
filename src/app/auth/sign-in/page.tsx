@@ -62,6 +62,7 @@ export default function SignInPage() {
             {ar ? "المتابعة باستخدام Google" : "Continue with Google"}
           </button>
         )}
+        <p className="mt-4 text-sm"><Link href="/privacy" className="underline underline-offset-4">{ar ? "خصوصية الراوي" : "Al-Rawi privacy"}</Link></p>
         {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
         <Link href="/reader" className="mt-7 inline-flex min-h-10 items-center gap-2 text-sm text-ink-subtle hover:text-ink"><ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true"/>{ar ? "المتابعة من غير حساب" : "Continue as guest"}</Link>
       </section>

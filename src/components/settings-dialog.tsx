@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/language-provider";
 import { Download, Palette, Plug2, Settings2, Upload, UserRound } from "lucide-react";
+import { AppRouteLink } from "@/components/app-route-link";
 import { AccountSettings } from "@/components/account-settings";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -114,6 +115,10 @@ export function SettingsDialog({ open, onOpenChange, section, onSectionChange, f
         )}
         {section === "sources" && <div className="pb-3 pt-2"><SourcesSettings onAddFeed={onAddFeed} /></div>}
         {section === "account" && <div className="pb-3 pt-2"><AccountSettings feeds={feeds} onImportFeeds={onImportFeeds} /></div>}
+        <div className="flex flex-wrap gap-4 border-t border-border py-3 text-sm text-ink-subtle">
+          <AppRouteLink page="help" className="underline underline-offset-4">{language === "ar" ? "المساعدة" : "Help"}</AppRouteLink>
+          <AppRouteLink page="privacy" className="underline underline-offset-4">{language === "ar" ? "الخصوصية" : "Privacy"}</AppRouteLink>
+        </div>
       </DialogContent>
     </Dialog>
   );
